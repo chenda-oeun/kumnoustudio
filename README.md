@@ -4,7 +4,7 @@ BONG BOTH is a Vue 3 poster editor that keeps projects and uploaded images on th
 
 ## Run locally
 
-Use Node.js 22.18 or later.
+Use Node.js 26.x, which matches the Vercel build runtime.
 
 ```sh
 npm ci
@@ -19,6 +19,16 @@ npm run preview
 ```
 
 Open the production preview once while it is online so the service worker can cache the app and fonts. Projects and image blobs are stored in IndexedDB for the current browser and origin. Clearing browser data may delete them. Use **Projects → Download editable backup** to save a portable copy with original images. A backup can include up to 250 MiB of source images.
+
+## Deploy to Vercel
+
+The repository includes a Vercel configuration for a static Vite build. It runs `npm ci` and `npm run build`, then publishes `dist`. The app requires no environment variables.
+
+1. Commit the deployment configuration and push it to `main`.
+2. In Vercel, open **Add New → Project** and import the GitHub repository `chenda-oeun/komnou-studio`. Leave **Root Directory** at the repository root and deploy. For an existing Vercel project connected to this repository, use that project.
+3. In **Project Settings → Environments → Production → Branch Tracking**, confirm the production branch is `main`. Future pushes to that branch update the production site.
+
+To move a project from localhost to the deployed site, use **Projects → Download editable backup** on localhost and **Projects → Import backup** on the Vercel site. Each site address has its own browser storage.
 
 ## Editing a template
 
