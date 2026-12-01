@@ -1,4 +1,4 @@
-# BONG BOTH Football Poster Studio
+#KUMNOU Studio
 
 BONG BOTH is a Vue 3 poster editor that keeps projects and uploaded images on the device. Choose from 80 editable football templates, build a squad of 1–30 players, and export the result as PNG, JPEG, or WebP.
 
