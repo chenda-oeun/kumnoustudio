@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, CircleHelp, Save, Copy, Download, Eye, EyeOff, FileDown, FilePlus2, FileUp, FolderOpen, GripVertical, Image, LayoutTemplate, Layers3, Lock, Menu, Moon, PanelRightOpen, Plus, Redo2, Search, Settings2, Shapes, Shield, SlidersHorizontal, Sun, Trash2, Type, Undo2, Unlock, Upload, Users, X } from '@lucide/vue'
+import brandIcon from './bong_both.jpg'
 import StudioCanvas from './components/StudioCanvas.vue'
 import StudioProperties from './components/StudioProperties.vue'
 import PosterArt from './components/PosterArt.vue'
@@ -15,7 +16,6 @@ import { exportPoster, type ExportSettings } from './studio/export'
 import { framePresets, palettePresets, typographyPresets } from './studio/stylePresets'
 
 const store=useStudio()
-const brandIcon=import.meta.env.BASE_URL+'favicon.svg'
 const nav=[
   {name:'Templates',icon:LayoutTemplate},{name:'Members',icon:Users},{name:'Uploads',icon:Upload},{name:'Backgrounds',icon:Image},{name:'Text',icon:Type},
   {name:'Elements',icon:Shapes},{name:'Styles',icon:SlidersHorizontal},{name:'Layers',icon:Layers3},{name:'Projects',icon:FolderOpen},{name:'Settings',icon:Settings2},

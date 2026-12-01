@@ -9,7 +9,7 @@ export default defineConfig({
       name: 'studio-offline',
       apply: 'build',
       generateBundle(_options, bundle) {
-        const assets = ['./', './index.html', './favicon.svg', ...Object.keys(bundle).filter(name => !name.endsWith('.map')).map(name => './' + name)]
+        const assets = ['./', './index.html', ...Object.keys(bundle).filter(name => !name.endsWith('.map')).map(name => './' + name)]
         const version = createHash('sha256').update(assets.join('|')).digest('hex').slice(0, 14)
         this.emitFile({
           type: 'asset',
